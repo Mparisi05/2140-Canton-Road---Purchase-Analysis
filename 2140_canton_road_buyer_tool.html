@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2140 Canton Road — Buyer Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #25282a;
+    --slate: #5b6770;
+    --light-gray: #c1c6c8;
+    --blue: #0057b8;
+    --blue-light: #e8f0fb;
+    --white: #ffffff;
+    --bg: #f4f5f6;
+    --green: #1a7a4a;
+    --green-light: #e6f4ed;
+    --border: #dde1e3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Karla', sans-serif;
+    background: var(--bg);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--charcoal);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .header-logo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-right: 1px solid #444;
+    padding-right: 16px;
+  }
+  .header-property { color: var(--light-gray); font-size: 14px; font-weight: 400; }
+  .header-badge {
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  /* LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  .page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--slate);
+    margin-bottom: 28px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--charcoal);
+    color: white;
+    padding: 12px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .card-header.blue { background: var(--blue); }
+  .card-header.green { background: var(--green); }
+  .card-header.slate { background: var(--slate); }
+  .card-body { padding: 20px; }
+
+  /* INPUTS */
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .field-note {
+    font-size: 11px;
+    color: var(--light-gray);
+    margin-top: 3px;
+  }
+  .input-wrap { position: relative; }
+  .input-prefix {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--slate);
+    pointer-events: none;
+  }
+  .input-suffix {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--slate);
+    pointer-events: none;
+  }
+  input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Karla', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: #fafbfc;
+    transition: border 0.15s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: var(--white);
+  }
+  .has-prefix input { padding-left: 26px; }
+  .has-suffix input { padding-right: 30px; }
+
+  /* RANGE SLIDER */
+  .range-wrap { display: flex; align-items: center; gap: 10px; }
+  .range-wrap input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--light-gray);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .range-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,87,184,0.3);
+  }
+  .range-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  /* RESULTS STACK */
+  .results-stack { display: flex; flex-direction: column; gap: 20px; }
+
+  /* METRIC GRID */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  .metric {
+    background: var(--white);
+    padding: 16px 18px;
+  }
+  .metric-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+  .metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .metric-value.blue { color: var(--blue); }
+  .metric-value.green { color: var(--green); }
+  .metric-sub {
+    font-size: 11px;
+    color: var(--slate);
+    margin-top: 3px;
+  }
+  .metric-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* NET COST HIGHLIGHT */
+  .net-cost-bar {
+    background: var(--blue);
+    color: white;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 0 0 6px 6px;
+  }
+  .net-cost-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .net-cost-value { font-size: 26px; font-weight: 700; }
+
+  /* PLACEHOLDER BOX */
+  .placeholder-box {
+    background: #fffbeb;
+    border: 1.5px dashed #f0c040;
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: #7a5c00;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .placeholder-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* COMPARISON TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th {
+    background: var(--charcoal);
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .compare-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--charcoal);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #f9fafb; }
+  .compare-table .num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .compare-table .highlight td { background: var(--blue-light) !important; font-weight: 600; }
+
+  /* LEASE SECTION */
+  .lease-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .lease-row:last-child { border-bottom: none; }
+  .lease-row .lbl { color: var(--slate); }
+  .lease-row .val { font-weight: 600; color: var(--charcoal); }
+  .lease-row .val.green { color: var(--green); }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+
+  @media (max-width: 800px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .metric-grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-logo">IREP</div>
+    <div class="header-property">2140 Canton Road · Marietta, GA</div>
+  </div>
+  <div class="header-badge">Buyer Analysis Tool</div>
+</div>
+
+<div class="main">
+  <div class="page-title">Owner-User Purchase Analysis</div>
+  <div class="page-subtitle">Conventional financing · Partial-user scenario with Building B lease income</div>
+
+  <div class="grid-2">
+
+    <!-- LEFT: INPUTS -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <!-- PROPERTY -->
+      <div class="card">
+        <div class="card-header">Property</div>
+        <div class="card-body">
+          <div class="field">
+            <label>Sale Price</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="salePrice" value="2000000" step="10000">
+            </div>
+            <div class="field-note">Asking price: ~$2,300,000</div>
+          </div>
+          <div class="field">
+            <label>Building A — Owner-Occupied (SF)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="bldgASF" value="9418" step="1">
+              <span class="input-suffix">SF</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Building B — Leased Tenant (SF)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="bldgBSF" value="4185" step="1">
+              <span class="input-suffix">SF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINANCING -->
+      <div class="card">
+        <div class="card-header blue">Conventional Financing</div>
+        <div class="card-body">
+          <div class="field">
+            <label>Down Payment</label>
+            <div class="range-wrap">
+              <input type="range" id="downPctSlider" min="15" max="40" value="15" step="1" oninput="syncDown(this.value)">
+              <div class="range-val"><span id="downPctVal">15</span>%</div>
+            </div>
+            <div class="field-note">Minimum: 15% down · Conventional</div>
+          </div>
+          <div class="field">
+            <label>Interest Rate</label>
+            <div class="range-wrap">
+              <input type="range" id="rateSlider" min="5.50" max="7.00" value="5.99" step="0.01" oninput="syncRate(this.value)">
+              <div class="range-val"><span id="rateVal">5.99</span>%</div>
+            </div>
+            <div class="field-note">Range: 5.50% – 7.00%</div>
+          </div>
+          <div class="field">
+            <label>Amortization</label>
+            <div class="range-wrap">
+              <input type="range" id="amortSlider" min="10" max="30" value="20" step="5" oninput="syncAmort(this.value)">
+              <div class="range-val"><span id="amortVal">20</span> yr</div>
+            </div>
+            <div class="field-note">Range: 10 – 30 years</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILDING B LEASE -->
+      <div class="card">
+        <div class="card-header green">Building B — Lease Income</div>
+        <div class="card-body">
+          <div class="field">
+            <label>Base Rent Rate</label>
+            <div class="input-wrap has-prefix has-suffix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="leaseRate" value="14.55" step="0.01">
+              <span class="input-suffix">/SF</span>
+            </div>
+            <div class="field-note">NNN — tenant pays pro-rata operating expenses</div>
+          </div>
+          <hr class="divider">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:10px;">Operating Expenses — Full Property</div>
+
+          <div class="field">
+            <label>Property Tax Rate (% of Sale Price)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="taxRate" value="1.2060" step="0.0001">
+              <span class="input-suffix">%</span>
+            </div>
+            <div class="field-note">Applied to sale price — updates automatically</div>
+          </div>
+          <div class="field">
+            <label>Insurance (Annual)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="opInsurance" value="3147" step="1">
+            </div>
+          </div>
+          <div class="field">
+            <label>Landscaping (Annual)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="opLandscape" value="3000" step="1">
+            </div>
+          </div>
+          <div class="field">
+            <label>Water (Annual)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="opWater" value="1296" step="1">
+            </div>
+          </div>
+          <div class="field">
+            <label>Dumpster (Annual)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="opDumpster" value="2333.88" step="0.01">
+            </div>
+          </div>
+          <div style="background:var(--bg);border-radius:4px;padding:10px 12px;margin-top:4px;font-size:12px;color:var(--slate);">
+            Bldg B pro-rata share: <strong style="color:var(--charcoal);">30.7652724%</strong> (fixed per lease)
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end left -->
+
+    <!-- RIGHT: RESULTS -->
+    <div class="results-stack">
+
+      <!-- FINANCING SUMMARY -->
+      <div class="card">
+        <div class="card-header blue">Financing Summary</div>
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-label">Sale Price</div>
+            <div class="metric-value" id="r-salePrice">$2,000,000</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Down Payment</div>
+            <div class="metric-value blue" id="r-downAmt">$300,000</div>
+            <div class="metric-sub" id="r-downPct">15%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Loan Amount</div>
+            <div class="metric-value" id="r-loanAmt">$1,700,000</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Monthly P&I</div>
+            <div class="metric-value blue" id="r-monthlyPI">—</div>
+            <div class="metric-sub" id="r-loanTermSub">20 yr · 5.99%</div>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top:14px;padding-bottom:14px;">
+          <div class="metric-grid metric-grid-3" style="border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+            <div class="metric" style="padding:12px 14px;">
+              <div class="metric-label">Annual Debt Svc</div>
+              <div class="metric-value" style="font-size:18px;" id="r-annualDS">—</div>
+            </div>
+            <div class="metric" style="padding:12px 14px;">
+              <div class="metric-label">Cost/SF (Bldg A)</div>
+              <div class="metric-value" style="font-size:18px;" id="r-costPerSF">—</div>
+            </div>
+            <div class="metric" style="padding:12px 14px;">
+              <div class="metric-label">Effective Mo. Rate</div>
+              <div class="metric-value" style="font-size:18px;" id="r-effRate">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEASE INCOME -->
+      <div class="card">
+        <div class="card-header green">Building B — Lease Income Offset</div>
+        <div class="card-body">
+          <div class="lease-row">
+            <span class="lbl">Building B SF</span>
+            <span class="val" id="r-bldgBSF">4,185 SF</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Base Rent Rate</span>
+            <span class="val" id="r-leaseRate">$14.55 / SF</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Annual Base Rent</span>
+            <span class="val green" id="r-annualRent">$60,892</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Monthly Rent</span>
+            <span class="val green" id="r-monthlyRent">$5,074</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Bldg B Pro-Rata Share</span>
+            <span class="val" id="r-proRata">30.77%</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Property Tax (Bldg B share)</span>
+            <span class="val green" id="r-taxReimb">—</span>
+          </div>
+          <div class="lease-row">
+            <span class="lbl">Insurance + OpEx (Bldg B share)</span>
+            <span class="val green" id="r-opexReimb">—</span>
+          </div>
+          <div class="lease-row" style="background:var(--green-light);margin:0 -20px;padding:10px 20px;border-radius:0;">
+            <span class="lbl" style="font-weight:700;color:var(--green);">Total NNN Reimbursement / yr</span>
+            <span class="val green" id="r-nnnReimb">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NET OCCUPANCY COST -->
+      <div class="card">
+        <div class="card-header">Total Monthly Occupancy Cost (Building A)</div>
+        <div class="card-body" style="padding:0;">
+          <div style="padding:16px 20px;">
+            <table class="compare-table" style="width:100%;">
+              <tr>
+                <td class="lbl" style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--slate);font-size:13px;">Monthly P&I Payment</td>
+                <td class="num" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;" id="r-pi2">—</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--slate);font-size:13px;">Owner's Share of OpEx (monthly)</td>
+                <td class="num" style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--slate);font-size:13px;" id="r-ownerOpEx">—</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--green);font-size:13px;">Less: Bldg B Base Rent</td>
+                <td class="num" style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--green);font-size:13px;" id="r-rentOffset">—</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;color:var(--green);font-size:13px;">Less: Bldg B NNN Reimbursement</td>
+                <td class="num" style="padding:8px 0;color:var(--green);font-size:13px;" id="r-nnnOffset">—</td>
+              </tr>
+            </table>
+          </div>
+          <div class="net-cost-bar">
+            <div>
+              <div class="net-cost-label">Total Monthly Occupancy Cost</div>
+              <div style="font-size:11px;opacity:0.7;margin-top:2px;">Building A · <span id="r-bldgASF2">9,418</span> SF</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="net-cost-value" id="r-netMonthly">—</div>
+              <div style="font-size:11px;opacity:0.7;margin-top:2px;" id="r-netPerSF">— / SF / yr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO COMPARISON -->
+      <div class="card">
+        <div class="card-header slate">Scenario Comparison — Down Payment</div>
+        <div class="card-body" style="padding:0;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Down %</th>
+                <th style="text-align:right;">Down Amt</th>
+                <th style="text-align:right;">Loan Amt</th>
+                <th style="text-align:right;">Mo. P&amp;I</th>
+                <th style="text-align:right;">Net Mo. Cost</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end right -->
+  </div>
+</div>
+
+<script>
+// Helpers
+const fmt$ = v => '$' + Math.round(v).toLocaleString();
+const pct = v => (v * 100).toFixed(2) + '%';
+
+const BLDG_B_PRO_RATA = 0.307652724; // fixed per lease
+
+function monthlyPI(principal, annualRate, years) {
+  const r = annualRate / 100 / 12;
+  const n = years * 12;
+  if (r === 0) return principal / n;
+  return principal * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
+}
+
+function syncDown(v) { document.getElementById('downPctVal').textContent = v; calculate(); }
+function syncRate(v) { document.getElementById('rateVal').textContent = parseFloat(v).toFixed(2); calculate(); }
+function syncAmort(v) { document.getElementById('amortVal').textContent = v; calculate(); }
+
+function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+function calculate() {
+  const salePrice   = val('salePrice');
+  const bldgASF     = val('bldgASF');
+  const bldgBSF     = val('bldgBSF');
+  const downPct     = parseFloat(document.getElementById('downPctSlider').value);
+  const rate        = parseFloat(document.getElementById('rateSlider').value);
+  const amort       = parseInt(document.getElementById('amortSlider').value);
+  const leaseRate   = val('leaseRate');
+
+  // Operating expenses
+  const taxRate     = val('taxRate') / 100;
+  const annualTax   = salePrice * taxRate;
+  const insurance   = val('opInsurance');
+  const landscape   = val('opLandscape');
+  const water       = val('opWater');
+  const dumpster    = val('opDumpster');
+  const totalOpEx   = annualTax + insurance + landscape + water + dumpster;
+
+  // Building B NNN reimbursement (fixed pro-rata)
+  const nnnReimbTotal = totalOpEx * BLDG_B_PRO_RATA;
+  const nnnReimbTax   = annualTax * BLDG_B_PRO_RATA;
+  const nnnReimbOther = (insurance + landscape + water + dumpster) * BLDG_B_PRO_RATA;
+  const moNNN         = nnnReimbTotal / 12;
+
+  // Financing
+  const downAmt   = salePrice * downPct / 100;
+  const loanAmt   = salePrice - downAmt;
+  const moPI      = monthlyPI(loanAmt, rate, amort);
+  const annualDS  = moPI * 12;
+
+  // Lease
+  const annualRent  = bldgBSF * leaseRate;
+  const monthlyRent = annualRent / 12;
+
+  // Net occupancy — P&I + owner's share of OpEx − Bldg B rent − Bldg B NNN reimbursement
+  const ownerOpExAnnual = totalOpEx - nnnReimbTotal;
+  const ownerOpExMonthly = ownerOpExAnnual / 12;
+  const netMonthly  = moPI + ownerOpExMonthly - monthlyRent - moNNN;
+  const netPerSF    = bldgASF > 0 ? (netMonthly * 12) / bldgASF : 0;
+
+  // --- Render ---
+  document.getElementById('r-salePrice').textContent   = fmt$(salePrice);
+  document.getElementById('r-downAmt').textContent     = fmt$(downAmt);
+  document.getElementById('r-downPct').textContent     = downPct + '%';
+  document.getElementById('r-loanAmt').textContent     = fmt$(loanAmt);
+  document.getElementById('r-monthlyPI').textContent   = fmt$(moPI);
+  document.getElementById('r-loanTermSub').textContent = amort + ' yr · ' + rate.toFixed(2) + '%';
+  document.getElementById('r-annualDS').textContent    = fmt$(annualDS);
+  document.getElementById('r-costPerSF').textContent   = bldgASF > 0 ? '$' + (annualDS/bldgASF).toFixed(2) : '—';
+  document.getElementById('r-effRate').textContent     = bldgASF > 0 ? '$' + (annualDS/12/bldgASF).toFixed(2) : '—';
+
+  document.getElementById('r-bldgBSF').textContent     = bldgBSF.toLocaleString() + ' SF';
+  document.getElementById('r-leaseRate').textContent   = '$' + leaseRate.toFixed(2) + ' / SF';
+  document.getElementById('r-annualRent').textContent  = fmt$(annualRent);
+  document.getElementById('r-monthlyRent').textContent = fmt$(monthlyRent);
+  document.getElementById('r-proRata').textContent     = (BLDG_B_PRO_RATA * 100).toFixed(4) + '%';
+  document.getElementById('r-taxReimb').textContent    = fmt$(nnnReimbTax) + ' / yr';
+  document.getElementById('r-opexReimb').textContent   = fmt$(nnnReimbOther) + ' / yr';
+  document.getElementById('r-nnnReimb').textContent    = fmt$(nnnReimbTotal) + ' / yr';
+
+  document.getElementById('r-pi2').textContent         = fmt$(moPI);
+  document.getElementById('r-ownerOpEx').textContent   = fmt$(ownerOpExMonthly);
+  document.getElementById('r-rentOffset').textContent  = '(' + fmt$(monthlyRent) + ')';
+  document.getElementById('r-nnnOffset').textContent   = '(' + fmt$(moNNN) + ')';
+  document.getElementById('r-netMonthly').textContent  = fmt$(netMonthly);
+  document.getElementById('r-bldgASF2').textContent    = bldgASF.toLocaleString();
+  document.getElementById('r-netPerSF').textContent    = bldgASF > 0 ? '$' + netPerSF.toFixed(2) + ' / SF / yr (net)' : '';
+
+  // Scenario table
+  const scenarios = [15, 20, 25, 30];
+  let rows = '';
+  scenarios.forEach(dp => {
+    const da = salePrice * dp / 100;
+    const la = salePrice - da;
+    const mp = monthlyPI(la, rate, amort);
+    const nm = mp - monthlyRent - moNNN + ownerOpExMonthly;
+    const isActive = dp === downPct;
+    rows += `<tr class="${isActive ? 'highlight' : ''}">
+      <td>${dp}%</td>
+      <td class="num">${fmt$(da)}</td>
+      <td class="num">${fmt$(la)}</td>
+      <td class="num">${fmt$(mp)}</td>
+      <td class="num">${fmt$(nm)}</td>
+    </tr>`;
+  });
+  document.getElementById('scenarioTableBody').innerHTML = rows;
+}
+
+// Wire inputs
+['salePrice','bldgASF','bldgBSF','leaseRate','taxRate','opInsurance','opLandscape','opWater','opDumpster'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calculate);
+});
+
+calculate();
+</script>
+</body>
+</html>
